@@ -14,6 +14,10 @@ android {
         // Each cloud build gets a higher number so new versions install over old ones.
         versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
         versionName = "0.1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+        // Real phones only (Samsung and other Android phones); skips emulator-only code.
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
     }
 
     // One fixed key, so every build can update the app already on the phone.
